@@ -1,0 +1,41 @@
+# Core
+streamlit==1.38.0
+python-dotenv==1.0.1
+
+# Auth
+bcrypt==4.2.0
+# Unpinned: some environments (e.g. Debian-based systems) ship PyJWT as a
+# system package that pip cannot cleanly uninstall/upgrade. Any 2.x version
+# has the encode/decode API this project uses, so we let pip resolve to
+# whatever's already present rather than forcing a conflicting reinstall.
+PyJWT>=2.7.0
+
+# Document processing
+pypdf==4.3.1
+python-docx==1.1.2
+PyMuPDF==1.24.10
+
+# NLP / AI
+# NLP is handled via LLM prompting (Gemini) rather than spaCy/NLTK pipelines —
+# this keeps the dependency footprint lean and avoids brittle rule-based
+# clause parsing for documents with highly variable structure.
+google-generativeai==0.8.3
+sentence-transformers==3.1.1
+
+# Vector search
+faiss-cpu==1.8.0.post1
+numpy==1.26.4
+
+# Database
+sqlalchemy==2.0.35
+
+# Report generation
+reportlab==4.2.2
+
+# Utilities
+pandas==2.2.3
+plotly==5.24.1
+python-dateutil==2.9.0.post0
+
+# Testing (dev dependency)
+pytest==8.3.3
