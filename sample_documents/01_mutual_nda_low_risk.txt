@@ -1,0 +1,52 @@
+MUTUAL NON-DISCLOSURE AGREEMENT
+
+This Mutual Non-Disclosure Agreement ("Agreement") is entered into as of March 15, 2026 ("Effective Date") by and between:
+
+Northbridge Analytics Inc., a corporation with its principal office at 4200 Commerce Way, Austin, TX 78701 ("Northbridge"), and
+
+Solace Data Partners LLC, a limited liability company with its principal office at 118 Harbor Street, Boston, MA 02110 ("Solace"),
+
+each individually a "Party" and collectively the "Parties."
+
+1. PURPOSE
+The Parties wish to explore a potential business relationship involving joint data analytics services (the "Purpose"). In connection with the Purpose, each Party may disclose certain confidential and proprietary information to the other Party.
+
+2. DEFINITION OF CONFIDENTIAL INFORMATION
+"Confidential Information" means any non-public information disclosed by one Party (the "Disclosing Party") to the other Party (the "Receiving Party"), whether orally, in writing, or in any other form, that is designated as confidential or that reasonably should be understood to be confidential given the nature of the information and the circumstances of disclosure. Confidential Information does not include information that: (a) is or becomes publicly available through no fault of the Receiving Party; (b) was rightfully known to the Receiving Party prior to disclosure; (c) is rightfully received from a third party without breach of any confidentiality obligation; or (d) is independently developed by the Receiving Party without use of the Disclosing Party's Confidential Information.
+
+3. OBLIGATIONS OF RECEIVING PARTY
+The Receiving Party agrees to: (a) hold the Disclosing Party's Confidential Information in strict confidence; (b) not disclose such Confidential Information to any third party without prior written consent; (c) use the Confidential Information solely for the Purpose; and (d) protect the Confidential Information using at least the same degree of care it uses for its own confidential information, and no less than a reasonable degree of care.
+
+4. TERM
+This Agreement shall remain in effect for a period of three (3) years from the Effective Date. The confidentiality obligations set forth in Section 3 shall survive termination of this Agreement for a period of five (5) years from the date of disclosure of the relevant Confidential Information.
+
+5. RETURN OR DESTRUCTION OF MATERIALS
+Upon written request by the Disclosing Party, or upon termination of discussions regarding the Purpose, the Receiving Party shall promptly return or destroy all documents and materials containing Confidential Information, and certify such destruction in writing if requested.
+
+6. NO LICENSE
+Nothing in this Agreement shall be construed as granting any rights, by license or otherwise, to any Confidential Information disclosed hereunder, except as expressly set forth herein.
+
+7. TERMINATION
+Either Party may terminate this Agreement upon thirty (30) days' prior written notice to the other Party. Termination shall not affect the confidentiality obligations under Section 3, which shall survive as set forth in Section 4.
+
+8. REMEDIES
+Each Party acknowledges that unauthorized disclosure of Confidential Information may cause irreparable harm for which monetary damages would be an inadequate remedy, and that the Disclosing Party shall be entitled to seek injunctive relief in addition to any other remedies available at law or in equity.
+
+9. GOVERNING LAW AND DISPUTE RESOLUTION
+This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict of laws principles. Any dispute arising out of or relating to this Agreement shall first be submitted to good-faith negotiation between the Parties, and if unresolved within thirty (30) days, shall be submitted to binding arbitration administered by the American Arbitration Association in accordance with its Commercial Arbitration Rules, with the arbitration to take place in Wilmington, Delaware.
+
+10. LIMITATION OF LIABILITY
+Neither Party shall be liable to the other for indirect, incidental, consequential, special, or punitive damages arising out of or relating to this Agreement, regardless of the theory of liability, except in cases of willful misconduct or breach of Section 3.
+
+11. ENTIRE AGREEMENT; AMENDMENT
+This Agreement constitutes the entire agreement between the Parties concerning the subject matter hereof and supersedes all prior discussions and agreements. This Agreement may only be amended by a written instrument signed by both Parties.
+
+12. NOTICES
+All notices under this Agreement shall be in writing and delivered to the addresses set forth above, or to such other address as either Party may designate in writing.
+
+IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date.
+
+NORTHBRIDGE ANALYTICS INC.                    SOLACE DATA PARTNERS LLC
+By: _______________________                   By: _______________________
+Name: Priya Chandrasekaran                     Name: Marcus Webb
+Title: VP of Business Development              Title: Managing Partner

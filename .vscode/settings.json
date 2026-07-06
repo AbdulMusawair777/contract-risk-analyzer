@@ -1,0 +1,25 @@
+{
+  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.autoImportCompletions": true,
+  "editor.formatOnSave": false,
+  "editor.rulers": [100],
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.pyc": true
+  },
+  "files.watcherExclude": {
+    "**/data/uploads/**": true,
+    "**/data/reports/**": true,
+    "**/data/db/**": true
+  },
+  "search.exclude": {
+    "**/data/uploads": true,
+    "**/data/reports": true,
+    "**/data/db": true,
+    "**/__pycache__": true
+  },
+  "[python]": {
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true
+  }
+}
