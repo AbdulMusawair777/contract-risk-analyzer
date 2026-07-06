@@ -1,6 +1,6 @@
 import os
 import sys
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 from app.session import require_login, current_user
@@ -20,7 +20,7 @@ documents = list_user_documents(user["id"])
 if not documents:
     st.info("You haven't uploaded any documents yet.")
     if st.button("📤 Upload Your First Document", type="primary"):
-        st.switch_page("app/pages/1_Upload.py")
+        st.switch_page("pages/1_Upload.py")
     st.stop()
 
 status_icons = {"completed": "✅", "processing": "⏳", "failed": "❌", "pending": "🕐"}

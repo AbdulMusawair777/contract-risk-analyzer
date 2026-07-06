@@ -108,13 +108,13 @@ def render_logged_in_home():
     col1, col2, col3 = st.columns(3)
     with col1:
         if st.button("📤 Upload New Document", use_container_width=True, type="primary"):
-            st.switch_page("app/pages/1_Upload.py")
+            st.switch_page("pages/1_Upload.py")
     with col2:
         if st.button("📊 View Dashboard", use_container_width=True):
-            st.switch_page("app/pages/2_Dashboard.py")
+            st.switch_page("pages/2_Dashboard.py")
     with col3:
         if st.button("📁 Document History", use_container_width=True):
-            st.switch_page("app/pages/3_History.py")
+            st.switch_page("pages/3_History.py")
 
     st.divider()
     st.caption(
@@ -132,13 +132,13 @@ def render_sidebar():
             st.caption(f"Role: {user['role']}")
             st.divider()
             st.page_link("streamlit_app.py", label="🏠 Home")
-            st.page_link("app/pages/1_Upload.py", label="📤 Upload Document")
-            st.page_link("app/pages/2_Dashboard.py", label="📊 Dashboard")
-            st.page_link("app/pages/3_History.py", label="📁 Document History")
-            st.page_link("app/pages/4_Search.py", label="🔍 Semantic Search")
-            st.page_link("app/pages/5_Profile.py", label="👤 Profile")
+            st.page_link("pages/1_Upload.py", label="📤 Upload Document")
+            st.page_link("pages/2_Dashboard.py", label="📊 Dashboard")
+            st.page_link("pages/3_History.py", label="📁 Document History")
+            st.page_link("pages/4_Search.py", label="🔍 Semantic Search")
+            st.page_link("pages/5_Profile.py", label="👤 Profile")
             if user["role"] == "admin":
-                st.page_link("app/pages/6_Admin.py", label="🛠️ Admin Panel")
+                st.page_link("pages/6_Admin.py", label="🛠️ Admin Panel")
             st.divider()
             if st.button("Log Out", use_container_width=True):
                 logout()

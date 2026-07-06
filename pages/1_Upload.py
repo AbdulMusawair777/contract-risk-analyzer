@@ -1,6 +1,6 @@
 import os
 import sys
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 from app.session import require_login, current_user
@@ -56,7 +56,7 @@ if uploaded_file is not None:
                 st.write(analysis.get("executive_summary") or "No summary available.")
 
                 if st.button("View Full Analysis →", type="primary"):
-                    st.switch_page("app/pages/3_History.py")
+                    st.switch_page("pages/3_History.py")
 
             except (AnalysisError, AIEngineError) as e:
                 progress.progress(50, text="Analysis failed.")

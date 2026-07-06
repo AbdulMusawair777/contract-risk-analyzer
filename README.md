@@ -71,15 +71,15 @@ Each Gemini call is prompted to return **only** JSON matching an explicit schema
 ```
 contract-risk-analyzer/
 ├── streamlit_app.py           # Entry point: auth gate + home page
+├── pages/                      # Streamlit requires this exact top-level folder name for multipage apps
+│   ├── 1_Upload.py            # Upload + trigger analysis
+│   ├── 2_Dashboard.py         # AI insights dashboard
+│   ├── 3_History.py           # Document history + full analysis viewer + reports
+│   ├── 4_Search.py            # Semantic search / RAG Q&A
+│   ├── 5_Profile.py           # Profile management
+│   └── 6_Admin.py             # Admin panel
 ├── app/
-│   ├── session.py             # Session state helpers (login/logout/guards)
-│   └── pages/
-│       ├── 1_Upload.py        # Upload + trigger analysis
-│       ├── 2_Dashboard.py     # AI insights dashboard
-│       ├── 3_History.py       # Document history + full analysis viewer + reports
-│       ├── 4_Search.py        # Semantic search / RAG Q&A
-│       ├── 5_Profile.py       # Profile management
-│       └── 6_Admin.py         # Admin panel
+│   └── session.py             # Session state helpers (login/logout/guards)
 ├── core/
 │   ├── database.py            # SQLite schema + connection handling
 │   ├── auth.py                 # Registration, login, roles, JWT
