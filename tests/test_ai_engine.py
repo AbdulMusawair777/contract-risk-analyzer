@@ -139,3 +139,43 @@ def test_configure_picks_up_key_set_after_a_failed_attempt(monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "a-key-that-shows-up-later")
     ai_engine._configure()  # should now succeed without needing a module reload
     assert ai_engine._configured is True
+
+
+def test_get_model_name_defaults_when_env_var_unset(monkeypatch):
+    monkeypatch.delenv("GEMINI_MODEL_NAME", raising=False)
+    assert ai_engine._get_model_name() == ai_engine.DEFAULT_MODEL_NAME
+
+
+def test_get_model_name_uses_env_override(monkeypatch):
+    monkeypatch.setenv("GEMINI_MODEL_NAME", "gemini-some-future-model")
+    assert ai_engine._get_model_name() == "gemini-some-future-model"
+
+
+def test_call_gemini_uses_current_model_name_without_restart(monkeypatch):
+    """
+    Regression test for the same staleness class of bug as GEMINI_API_KEY:
+    if the model gets deprecated mid-session, setting GEMINI_MODEL_NAME
+    should take effect on the next call without needing a process restart.
+    """
+    monkeypatch.setattr(ai_engine, "_configured", True)  # skip API key setup for this test
+    seen_model_names = []
+
+    class _FakeModel:
+        def __init__(self, name):
+            seen_model_names.append(name)
+
+        def generate_content(self, *a, **k):
+            class _Resp:
+                candidates = [object()]
+                text = "{}"
+            return _Resp()
+
+    monkeypatch.setattr(ai_engine.genai, "GenerativeModel", _FakeModel)
+
+    monkeypatch.delenv("GEMINI_MODEL_NAME", raising=False)
+    ai_engine._call_gemini("prompt")
+    assert seen_model_names[-1] == ai_engine.DEFAULT_MODEL_NAME
+
+    monkeypatch.setenv("GEMINI_MODEL_NAME", "gemini-a-newer-model")
+    ai_engine._call_gemini("prompt")
+    assert seen_model_names[-1] == "gemini-a-newer-model"

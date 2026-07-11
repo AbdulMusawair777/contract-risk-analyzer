@@ -11,7 +11,14 @@ import time
 import google.generativeai as genai
 from dotenv import load_dotenv
 
-MODEL_NAME = "gemini-1.5-flash"  # free tier, fast, sufficient context for contracts
+# Google deprecates/shuts down old Gemini model versions on a fairly
+# aggressive schedule (Gemini 1.5 and 2.0 Flash are both fully shut down
+# as of mid-2026), so a hardcoded model string here is a known future
+# staleness risk. DEFAULT_MODEL_NAME is the fallback; GEMINI_MODEL_NAME
+# in .env overrides it without needing a code change if/when this default
+# is eventually deprecated too. See https://ai.google.dev/gemini-api/docs/models
+# for the current model list.
+DEFAULT_MODEL_NAME = "gemini-3.5-flash"  # GA/stable as of July 2026, free tier
 
 _configured = False
 
@@ -46,6 +53,12 @@ def _configure():
     _configured = True
 
 
+def _get_model_name() -> str:
+    """Read fresh each call (same rationale as _configure) so a GEMINI_MODEL_NAME
+    change in .env takes effect without needing a full process restart."""
+    return os.environ.get("GEMINI_MODEL_NAME", DEFAULT_MODEL_NAME)
+
+
 def _clean_json_response(raw: str) -> str:
     """Strip markdown code fences and trailing commas the model sometimes adds."""
     text = raw.strip()
@@ -57,7 +70,7 @@ def _clean_json_response(raw: str) -> str:
 
 def _call_gemini(prompt: str, max_retries: int = 3, temperature: float = 0.2) -> str:
     _configure()
-    model = genai.GenerativeModel(MODEL_NAME)
+    model = genai.GenerativeModel(_get_model_name())
 
     last_error = None
     for attempt in range(max_retries):

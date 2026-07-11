@@ -31,7 +31,7 @@ OCR for scanned PDFs, multi-language analysis, AI clause comparison between cont
 
 - **Language:** Python 3.12
 - **Frontend:** Streamlit
-- **LLM:** Google Gemini (`gemini-1.5-flash`, free tier) via `google-generativeai`
+- **LLM:** Google Gemini (`gemini-3.5-flash` by default, configurable — free tier) via `google-generativeai`
 - **Embeddings / Vector Search:** `sentence-transformers` (`all-MiniLM-L6-v2`) + FAISS
 - **Database:** SQLite (WAL mode)
 - **Document Parsing:** PyMuPDF + pypdf (PDF), python-docx (DOCX)
@@ -176,9 +176,12 @@ AI-calling functions (`extract_clauses`, `detect_risks`, `generate_summary`) are
 |---|---|---|
 | `GEMINI_API_KEY` | Yes | Free-tier key from [Google AI Studio](https://aistudio.google.com/apikey) |
 | `JWT_SECRET` | Yes | Any random string, used to sign session tokens |
+| `GEMINI_MODEL_NAME` | No | Defaults to `gemini-3.5-flash`. Override if Google deprecates the default — see note below. |
 | `DB_PATH` | No | Defaults to `data/db/app.db` |
 | `UPLOAD_DIR` | No | Defaults to `data/uploads` |
 | `REPORTS_DIR` | No | Defaults to `data/reports` |
+
+> **Maintenance note:** Google retires old Gemini model versions on a fairly aggressive schedule — Gemini 1.5 and 2.0 Flash were both fully shut down within the lifetime of this project. If AI analysis starts failing with a `404 ... is not found for API version` error, the default model has likely been deprecated. Check the [current model list](https://ai.google.dev/gemini-api/docs/models), pick a current Flash-tier model, and set `GEMINI_MODEL_NAME` in `.env` — no code change needed. If you'd rather not think about this again, set `GEMINI_MODEL_NAME=gemini-flash-latest` — Google's auto-updating alias that always points at the current stable Flash release (with 2 weeks' notice by email before it changes). This project defaults to a pinned version instead, since Google's own guidance is that pinned stable versions are more predictable for production use.
 
 ---
 
