@@ -113,8 +113,29 @@ def test_generate_summary_fills_missing_list_fields(monkeypatch):
     assert result["recommended_actions"] == []
 
 
-def test_call_gemini_raises_configured_error_without_api_key(monkeypatch):
-    monkeypatch.setattr(ai_engine, "GEMINI_API_KEY", None)
+def test_configure_raises_when_api_key_missing(monkeypatch):
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(ai_engine, "load_dotenv", lambda *a, **k: None)  # don't pick up a real .env from disk
     monkeypatch.setattr(ai_engine, "_configured", False)
     with pytest.raises(ai_engine.AIEngineError, match="GEMINI_API_KEY"):
         ai_engine._configure()
+
+
+def test_configure_picks_up_key_set_after_a_failed_attempt(monkeypatch):
+    """
+    Regression test: GEMINI_API_KEY used to be read once and cached as a
+    module-level constant at import time, so setting it *after* the first
+    (failed) _configure() call would never be noticed without a full process
+    restart. _configure() should now read the environment fresh each call.
+    """
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    monkeypatch.setattr(ai_engine, "load_dotenv", lambda *a, **k: None)
+    monkeypatch.setattr(ai_engine, "_configured", False)
+    monkeypatch.setattr(ai_engine.genai, "configure", lambda **k: None)  # avoid a real network call
+
+    with pytest.raises(ai_engine.AIEngineError, match="GEMINI_API_KEY"):
+        ai_engine._configure()
+
+    monkeypatch.setenv("GEMINI_API_KEY", "a-key-that-shows-up-later")
+    ai_engine._configure()  # should now succeed without needing a module reload
+    assert ai_engine._configured is True

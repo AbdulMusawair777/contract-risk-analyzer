@@ -9,8 +9,8 @@ import json
 import re
 import time
 import google.generativeai as genai
+from dotenv import load_dotenv
 
-GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 MODEL_NAME = "gemini-1.5-flash"  # free tier, fast, sufficient context for contracts
 
 _configured = False
@@ -21,15 +21,28 @@ class AIEngineError(Exception):
 
 
 def _configure():
+    """
+    Configures the Gemini client, reading GEMINI_API_KEY fresh from the
+    environment on every call (until successfully configured) rather than
+    caching it at module-import time. A module-level constant would freeze
+    whatever value existed the first time this module was imported in the
+    running process — so editing .env and restarting the Streamlit *script*
+    without restarting the underlying *process* (or importing this module
+    before python-dotenv has run) would silently keep using a stale/missing
+    key. Calling load_dotenv() here too makes this module self-sufficient:
+    it doesn't depend on the entrypoint script having loaded .env first.
+    """
     global _configured
     if _configured:
         return
-    if not GEMINI_API_KEY:
+    load_dotenv()
+    api_key = os.environ.get("GEMINI_API_KEY")
+    if not api_key:
         raise AIEngineError(
             "GEMINI_API_KEY is not set. Add it to your .env file. "
             "Get a free key at https://aistudio.google.com/apikey"
         )
-    genai.configure(api_key=GEMINI_API_KEY)
+    genai.configure(api_key=api_key)
     _configured = True
 
 
